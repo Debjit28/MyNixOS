@@ -45,7 +45,8 @@ By utilizing [`flake-parts`](https://flake.parts) and [`import-tree`](https://gi
  ┃ ┗ 📂 hardware                    # Reusable hardware support
  ┣ 📂 config
  ┃ ┣ 📂 noctalia                    # Raw Noctalia settings (config.json)
- ┃ ┗ 📂 hypr                        # Raw Hyprlock config
+ ┃ ┣ 📂 hypr                        # Raw Hyprlock config
+ ┃ ┗ 📂 regreet                     # ReGreet custom CSS
  ┗ 📂 assets/wallpapers             # Wallpaper used by the login screen; lock uses the live desktop
 ```
 

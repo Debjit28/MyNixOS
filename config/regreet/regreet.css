@@ -1,0 +1,117 @@
+/* ReGreet: minimal centered login over the last active Noctalia wallpaper. */
+
+window {
+  background-image: url("file:///etc/greetd/current-wallpaper.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+/* ReGreet's login box and clock frame are both frame.background.
+   Remove the framed panel entirely rather than painting a large card. */
+frame.background,
+frame.widget-clock {
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+}
+
+grid {
+  min-width: 340px;
+}
+
+/* Field labels: quiet, but kept for clarity and accessibility. */
+grid > label {
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 13px;
+}
+
+label {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* User and session pickers stay functional but subtle. */
+combobox {
+  color: rgba(255, 255, 255, 0.9);
+  background-color: rgba(12, 14, 20, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  padding: 6px 10px;
+}
+
+combobox:hover,
+combobox:focus {
+  background-color: rgba(20, 23, 32, 0.5);
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+/* Password and editable fields: translucent glass-like input. */
+entry,
+entry.password {
+  background-color: rgba(12, 14, 20, 0.42);
+  color: #f6f7fb;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 14px;
+  padding: 10px 14px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+entry:focus,
+entry.password:focus {
+  background-color: rgba(18, 21, 30, 0.55);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+entry placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* Buttons: restrained, no bright blue default look. */
+button {
+  color: rgba(255, 255, 255, 0.86);
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  padding: 6px 14px;
+}
+
+button:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+button.suggested-action {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.30);
+}
+
+button.suggested-action:hover {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+button.destructive-action {
+  color: rgba(255, 210, 210, 0.85);
+  background-color: rgba(0, 0, 0, 0.12);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+button.destructive-action:hover {
+  background-color: rgba(120, 30, 40, 0.28);
+}
+
+togglebutton {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* Authentication feedback and the bottom notification bar. */
+infobar,
+infobar revealer box {
+  background-color: rgba(10, 12, 18, 0.5);
+  color: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+}
