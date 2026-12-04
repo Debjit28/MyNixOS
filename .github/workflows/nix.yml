@@ -1,0 +1,40 @@
+name: NixOS validation
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      full_build:
+        description: Build the full NixOS system (slow, optional)
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v32
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+
+      - name: Check flake
+        run: nix flake check --no-build
+
+      - name: Evaluate NixOS system derivation
+        run: nix eval --raw .#nixosConfigurations.myMachine.config.system.build.toplevel.drvPath
+
+      - name: Build NixOS system (opt-in)
+        if: ${{ inputs.full_build }}
+        run: nix build --no-link .#nixosConfigurations.myMachine.config.system.build.toplevel

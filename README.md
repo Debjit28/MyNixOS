@@ -71,6 +71,23 @@ Alternatively, you can test the build without applying it:
 nixos-rebuild build --flake .#myMachine
 ```
 
+### Wi-Fi hotspot
+
+NetworkManager handles the hotspot; Noctalia does not expose hotspot controls.
+Set the password once in a local file (outside Git), then use the commands:
+
+```bash
+mkdir -p ~/.config/hotspot
+umask 077
+printf '%s' 'YOUR_PASSWORD' > ~/.config/hotspot/password
+
+hotspot-start
+hotspot-status
+hotspot-stop
+```
+
+The profile uses `ipv4.method=shared`, so connected clients get NAT/DHCP from NetworkManager.
+
 ---
 
 ## 🛠️ Built With

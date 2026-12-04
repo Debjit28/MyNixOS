@@ -1,0 +1,9 @@
+# Nix build artifacts
+/result
+/result-*
+
+# Local secrets — never commit credentials
+/secrets/
+*.secret
+*.password
+hotspot-password
