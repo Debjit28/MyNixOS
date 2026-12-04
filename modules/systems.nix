@@ -1,3 +1,4 @@
+# Systems that flake-parts builds `perSystem` outputs for.
 {
   config = {
     systems = [

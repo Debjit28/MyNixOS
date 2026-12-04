@@ -10,5 +10,10 @@
 
   outputs = inputs: inputs.flake-parts.lib.mkFlake
     { inherit inputs; }
-    (inputs.import-tree ./modules);
+    {
+      imports = [
+        (inputs.import-tree ./modules)
+        ./hosts/my-machine
+      ];
+    };
 }

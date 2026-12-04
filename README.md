@@ -27,18 +27,24 @@ By utilizing [`flake-parts`](https://flake.parts) and [`import-tree`](https://gi
 
 ## 📂 Architecture
 
-The repository is structured to separate system configurations by logical responsibilities:
+`modules/` holds reusable configuration, `hosts/` composes it per machine, `config/` holds raw application configuration, and `assets/` holds static files.
 
 ```text
 📦 MyNixOS
- ┣ 📜 flake.nix              # The entry-point defining inputs and flake-parts structure
- ┣ 📜 flake.lock             # Pinned dependency versions
- ┗ 📂 modules
-   ┣ 📂 features             # Reusable system building blocks
-   ┃ ┣ 📜 niri.nix           # Wayland compositor configuration
-   ┃ ┗ 📜 noctalia.nix       # Custom feature profiles
-   ┗ 📂 hosts                # Machine-specific configurations
-     ┗ 📂 my-machine         # Primary setup for 'my-machine'
+ ┣ 📜 flake.nix                      # Entry point: flake-parts + import-tree
+ ┣ 📜 flake.lock                     # Pinned inputs
+ ┣ 📂 hosts/my-machine              # Machine-specific composition and hardware
+ ┃ ┣ 📜 default.nix                 # NixOS configuration output
+ ┃ ┣ 📜 configuration.nix           # Module composition for this host
+ ┃ ┗ 📜 hardware-configuration.nix  # Generated hardware config
+ ┣ 📂 modules
+ ┃ ┣ 📜 systems.nix                 # Systems built by flake-parts
+ ┃ ┣ 📂 core                        # Boot, users, networking, services
+ ┃ ┣ 📂 desktop                     # Niri, Noctalia, greetd, fonts
+ ┃ ┣ 📂 apps                        # Packages, shell and editor setup
+ ┃ ┗ 📂 hardware                    # Reusable hardware support
+ ┣ 📂 config/noctalia               # Raw Noctalia settings (config.json)
+ ┗ 📂 assets/wallpapers             # Wallpaper used by the login screen
 ```
 
 ---
@@ -51,16 +57,16 @@ Ensure that your system is running NixOS and that **Flakes** and the **`nix-comm
 
 ### Deployment
 
-To build and switch to the `my-machine` host configuration, run the following command from the root of this repository:
+To build and switch to the `myMachine` host configuration, run the following command from the root of this repository:
 
 ```bash
-sudo nixos-rebuild switch --flake .#my-machine
+sudo nixos-rebuild switch --flake .#myMachine
 ```
 
 Alternatively, you can test the build without applying it:
 
 ```bash
-nixos-rebuild build --flake .#my-machine
+nixos-rebuild build --flake .#myMachine
 ```
 
 ---

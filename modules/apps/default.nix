@@ -1,0 +1,121 @@
+# Installed system packages and simple program enable flags.
+{ ... }: {
+  flake.nixosModules.apps = { pkgs, ... }: {
+    programs.wireshark.enable = true;
+    programs.nix-ld.enable = true;
+    programs.appimage = {
+      enable = true;
+      binfmt = true;
+    };
+
+    environment.systemPackages = with pkgs; [
+      lf
+      htop
+      fastfetch
+      vscode
+      git
+      blueman
+      bluez
+      unzip
+      unrar
+      wget
+      curl
+      docker-compose
+      starship
+      zlib
+      fuse3
+      icu
+      nss
+      openssl
+      expat
+      python313
+      python313Packages.pip
+      python313Packages.virtualenv
+      python313Packages.scapy
+      ipscan
+      python313Packages.requests
+      nodejs
+      jdk17
+      maven
+      gradle
+      uv
+      go
+      gcc
+      brave
+      postgresql_16
+      dhcpcd
+      gnumake
+      nftables
+      tcpdump
+      nmap
+      bettercap
+      netcat
+      wireshark
+      rpi-imager
+      putty
+      openssh
+      bind
+      nettools
+      xwayland-satellite
+      playerctl
+      brightnessctl
+      cage
+      papirus-icon-theme
+      gnome-themes-extra
+      metasploit
+      nmap
+      inetutils
+      gvfs
+      thunar
+      thunar-volman
+      thunar-archive-plugin
+      antigravity-ide-fhs
+      obs-studio
+      code-cursor
+      tumbler
+      pavucontrol
+      nwg-look
+      baobab
+      mongodb-ce
+      mongosh
+      google-chrome
+      dc3dd
+      testdisk
+      foremost
+      bulk_extractor
+      exiftool
+      python313Packages.fastapi
+      python313Packages.uvicorn
+      python313Packages.sqlalchemy
+      python313Packages.asyncpg
+      python313Packages.psycopg2
+      python313Packages.pymongo
+      python313Packages.motor
+      python313Packages.pydantic
+      python313Packages.python-dotenv
+      mkcert
+      dbeaver-bin
+      python313Packages.redis
+      python313Packages.rq
+      python313Packages.passlib
+      python313Packages.bcrypt
+      python313Packages.joserfc
+      python313Packages.alembic
+      python313Packages.httpx
+      python313Packages.python-multipart
+      python313Packages.reportlab
+      python313Packages.pytest
+      python313Packages.pytest-asyncio
+      python313Packages.email-validator
+      python313Packages.pydantic-settings
+      python313Packages.tenacity
+      python313Packages.uvloop
+      autopsy
+      sleuthkit
+      parted
+      dosfstools
+      util-linux
+      appimage-run
+    ];
+  };
+}
