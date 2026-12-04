@@ -8,6 +8,7 @@
       self.nixosModules.users
       self.nixosModules.services
       self.nixosModules.greetd
+      self.nixosModules.hyprlock
       self.nixosModules.fonts
       self.nixosModules.apps
       self.nixosModules.shell

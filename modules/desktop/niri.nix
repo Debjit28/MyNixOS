@@ -15,6 +15,11 @@
           (lib.getExe self'.packages.myNoctalia)
         ];
 
+        # Idle: lock after 5 minutes, power off displays after 10, restore on activity.
+        spawn-sh-at-startup = [
+          "${lib.getExe pkgs.swayidle} timeout 300 '${lib.getExe pkgs.hyprlock}' timeout 600 'niri msg action power-off-monitors' resume 'niri msg action power-on-monitors'"
+        ];
+
         xwayland-satellite.path = lib.getExe pkgs.xwayland-satellite;
         input.keyboard.xkb.layout = "us";
         layout.gaps = 5;
@@ -87,7 +92,8 @@
           "XF86MonBrightnessUp".spawn-sh = "brightnessctl set 5%+";
           "XF86MonBrightnessDown".spawn-sh = "brightnessctl set 5%-";
 
-          # System
+          # System (Mod+L is used for vim-style focus; lock uses Mod+Ctrl+L)
+          "Mod+Ctrl+L".spawn-sh = lib.getExe pkgs.hyprlock;
           "Mod+Shift+Q".quit = { };
         };
       };

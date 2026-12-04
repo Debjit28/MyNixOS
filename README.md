@@ -40,11 +40,13 @@ By utilizing [`flake-parts`](https://flake.parts) and [`import-tree`](https://gi
  ┣ 📂 modules
  ┃ ┣ 📜 systems.nix                 # Systems built by flake-parts
  ┃ ┣ 📂 core                        # Boot, users, networking, services
- ┃ ┣ 📂 desktop                     # Niri, Noctalia, greetd, fonts
+ ┃ ┣ 📂 desktop                     # Niri, Noctalia, greetd, hyprlock, fonts
  ┃ ┣ 📂 apps                        # Packages, shell and editor setup
  ┃ ┗ 📂 hardware                    # Reusable hardware support
- ┣ 📂 config/noctalia               # Raw Noctalia settings (config.json)
- ┗ 📂 assets/wallpapers             # Wallpaper used by the login screen
+ ┣ 📂 config
+ ┃ ┣ 📂 noctalia                    # Raw Noctalia settings (config.json)
+ ┃ ┗ 📂 hypr                        # Raw Hyprlock config
+ ┗ 📂 assets/wallpapers             # Wallpaper used by login and lock screens
 ```
 
 ---
