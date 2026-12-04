@@ -46,7 +46,7 @@ By utilizing [`flake-parts`](https://flake.parts) and [`import-tree`](https://gi
  ┣ 📂 config
  ┃ ┣ 📂 noctalia                    # Raw Noctalia settings (config.json)
  ┃ ┗ 📂 hypr                        # Raw Hyprlock config
- ┗ 📂 assets/wallpapers             # Wallpaper used by login and lock screens
+ ┗ 📂 assets/wallpapers             # Wallpaper used by the login screen; lock uses the live desktop
 ```
 
 ---

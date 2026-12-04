@@ -9,8 +9,9 @@
     # Hyprlock authenticates through its own PAM service; greetd is untouched.
     security.pam.services.hyprlock = { };
 
-    # Hyprlock finds these via its XDG config search path (no Home Manager).
+    # Hyprlock finds its config via the XDG search path (no Home Manager).
+    # The background uses a screenshot of the live desktop, so it always shows
+    # whatever wallpaper Noctalia is currently displaying.
     environment.etc."xdg/hypr/hyprlock.conf".source = ../../config/hypr/hyprlock.conf;
-    environment.etc."xdg/hypr/wallpaper.jpg".source = ../../assets/wallpapers/wallpaper.jpg;
   };
 }
